@@ -1,5 +1,6 @@
 package ru.astral.looks.item;
 
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -14,6 +15,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 import java.util.Map;
@@ -37,7 +40,8 @@ public class ShiftGlassItem extends Item {
             GRIT_STACKS.put(id, stacks);
 
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
-            serverLevel.sendParticles(ParticleTypes.FALLING_DUST, target.getX(), target.getY() + 1.0, target.getZ(), 14, 0.35, 0.5, 0.35, 0.02);
+            BlockParticleOption sandOption = new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.SAND.defaultBlockState());
+            serverLevel.sendParticles(sandOption, target.getX(), target.getY() + 1.0, target.getZ(), 14, 0.35, 0.5, 0.35, 0.02);
 
             if (stacks >= 3) {
                 target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0));

@@ -19,6 +19,6 @@ public class AstralLooks {
         ModItems.CREATIVE_TABS.register(modBus);
         Net.register();
 
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientInput::register);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientInput.register(modBus));
     }
 }

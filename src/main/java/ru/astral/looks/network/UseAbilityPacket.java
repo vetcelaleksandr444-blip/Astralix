@@ -33,10 +33,10 @@ public class UseAbilityPacket {
         if (msg.abilityId == 1) {
             if (held.getItem() instanceof EclipseTetherItem) {
                 EclipseTetherItem.triggerWebField(player);
-                player.getCooldowns().addCooldown(held.getItem(), 500);
+                player.getCooldowns().addCooldown(held.getItem(), 200);
             } else if (held.getItem() instanceof ShiftGlassItem) {
                 ShiftGlassItem.triggerSandVortex(player);
-                player.getCooldowns().addCooldown(held.getItem(), 440);
+                player.getCooldowns().addCooldown(held.getItem(), 180);
             }
         }
         ctx.setPacketHandled(true);

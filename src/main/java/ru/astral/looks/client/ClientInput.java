@@ -3,12 +3,12 @@ package ru.astral.looks.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.lwjgl.glfw.GLFW;
 import ru.astral.looks.item.EclipseTetherItem;
 import ru.astral.looks.item.ShiftGlassItem;
@@ -24,8 +24,8 @@ public class ClientInput {
             "key.categories.astrallooks"
     );
 
-    public static void register() {
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(ClientInput::onRegisterKeys);
+    public static void register(IEventBus modBus) {
+        modBus.addListener(ClientInput::onRegisterKeys);
         MinecraftForge.EVENT_BUS.register(ClientInput.class);
     }
 
@@ -34,11 +34,12 @@ public class ClientInput {
     }
 
     @SubscribeEvent
-    public static void onKeyInput(InputEvent.Key event) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return;
 
-        if (ABILITY_Z.consumeClick()) {
+        while (ABILITY_Z.consumeClick()) {
             var held = mc.player.getMainHandItem().getItem();
             if ((held instanceof EclipseTetherItem || held instanceof ShiftGlassItem)
                     && !mc.player.getCooldowns().isOnCooldown(held)) {

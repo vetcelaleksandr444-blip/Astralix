@@ -1,5 +1,10 @@
 package ru.astral.looks.item;
 
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -36,6 +41,7 @@ public class EclipseTetherItem extends SwordItem {
         int stage = overcharged ? 3 : COMBO_STAGE.getOrDefault(id, 0) + 1;
 
         Level level = player.level();
+        ServerLevel serverLevel = (ServerLevel) level;
         AABB box = target.getBoundingBox().inflate(4.5);
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, box,
                 e -> e != player && e.isAlive());
@@ -43,6 +49,8 @@ public class EclipseTetherItem extends SwordItem {
         if (stage == 1) {
             target.addTag("astral_anchor");
             COMBO_STAGE.put(id, 1);
+            serverLevel.sendParticles(ParticleTypes.PORTAL, target.getX(), target.getY() + 1.0, target.getZ(), 18, 0.4, 0.6, 0.4, 0.05);
+            player.displayClientMessage(Component.literal("§5Eclipse Tether: §dМетка 1/3"), true);
         } else if (stage == 2) {
             Vec3 center = target.position();
             for (LivingEntity e : targets) {
@@ -52,6 +60,9 @@ public class EclipseTetherItem extends SwordItem {
                 e.addTag("astral_anchor");
             }
             COMBO_STAGE.put(id, 2);
+            serverLevel.sendParticles(ParticleTypes.REVERSE_PORTAL, target.getX(), target.getY() + 1.0, target.getZ(), 28, 1.2, 0.8, 1.2, 0.08);
+            level.playSound(null, target.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.2f);
+            player.displayClientMessage(Component.literal("§5Eclipse Tether: §dСтяжка 2/3"), true);
         } else {
             int anchoredCount = 0;
             for (LivingEntity e : targets) {
@@ -67,6 +78,9 @@ public class EclipseTetherItem extends SwordItem {
             }
             OVERCHARGE_NEXT.put(id, false);
             COMBO_STAGE.put(id, 0);
+            serverLevel.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY() + 1.0, target.getZ(), 4, 0.6, 0.6, 0.6, 0.1);
+            level.playSound(null, target.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.9f, 1.1f);
+            player.displayClientMessage(Component.literal("§5Eclipse Tether: §6Взрыв 3/3!"), true);
         }
 
         return super.hurtEnemy(stack, target, attacker);
@@ -76,6 +90,7 @@ public class EclipseTetherItem extends SwordItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide) {
+            ServerLevel serverLevel = (ServerLevel) level;
             Vec3 look = player.getLookAngle();
             if (player.isShiftKeyDown()) {
                 LivingEntity target = findLookedTarget(player, 18.0);
@@ -85,13 +100,20 @@ public class EclipseTetherItem extends SwordItem {
                     player.teleportTo(theirPos.x, theirPos.y, theirPos.z);
                     target.teleportTo(myPos.x, myPos.y, myPos.z);
                     OVERCHARGE_NEXT.put(player.getUUID(), true);
+                    level.playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 0.9f);
+                    player.displayClientMessage(Component.literal("§5Eclipse Tether: §bОбмен + Усиление"), true);
+                } else {
+                    player.displayClientMessage(Component.literal("§7Цель для обмена не найдена"), true);
                 }
             } else {
                 player.setDeltaMovement(player.getDeltaMovement().add(look.scale(1.35)).add(0, 0.25, 0));
                 player.hurtMarked = true;
                 OVERCHARGE_NEXT.put(player.getUUID(), true);
+                serverLevel.sendParticles(ParticleTypes.PORTAL, player.getX(), player.getY() + 1.0, player.getZ(), 24, 0.5, 0.5, 0.5, 0.2);
+                level.playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.9f, 1.3f);
+                player.displayClientMessage(Component.literal("§5Eclipse Tether: §bРывок + Усиление"), true);
             }
-            player.getCooldowns().addCooldown(this, 100);
+            player.getCooldowns().addCooldown(this, 60);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
@@ -99,9 +121,13 @@ public class EclipseTetherItem extends SwordItem {
     public static void triggerWebField(Player player) {
         Level level = player.level();
         if (level.isClientSide) return;
+        ServerLevel serverLevel = (ServerLevel) level;
 
         Vec3 center = player.position();
         double radius = 8.0;
+        serverLevel.sendParticles(ParticleTypes.DRAGON_BREATH, center.x, center.y + 0.6, center.z, 60, 3.0, 0.5, 3.0, 0.04);
+        level.playSound(null, player.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 0.7f, 1.4f);
+
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class,
                 new AABB(center, center).inflate(radius),
                 e -> e != player && e.isAlive());
@@ -113,6 +139,7 @@ public class EclipseTetherItem extends SwordItem {
             e.hurtMarked = true;
             e.hurt(level.damageSources().magic(), 5.0f);
         }
+        player.displayClientMessage(Component.literal("§5Eclipse Tether: §dПоле (Z) — задето " + entities.size()), true);
     }
 
     private static LivingEntity findLookedTarget(Player player, double range) {

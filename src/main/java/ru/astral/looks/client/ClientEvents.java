@@ -4,8 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -36,10 +38,27 @@ public class ClientEvents {
             PoseStack ps = event.getPoseStack();
             ps.pushPose();
             model.rightArm.translateAndRotate(ps);
-            ps.translate(0.0f, -0.55f, -0.15f);
+            ps.translate(0.0f, 0.60f, -0.15f);
             RasenganRenderer.renderSphere(ps, event.getMultiBufferSource(), time, 0.24f);
             ps.popPose();
         }
+    }
+
+    @SubscribeEvent
+    public static void onRenderHand(RenderHandEvent event) {
+        if (event.getHand() != InteractionHand.MAIN_HAND) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return;
+
+        PlayerChakraData.State st = PlayerChakraData.get(mc.player.getUUID());
+        if (st.rasenganPhase <= 0) return;
+
+        PoseStack ps = event.getPoseStack();
+        ps.pushPose();
+        ps.translate(0.32f, -0.24f, -0.68f);
+        float time = mc.player.tickCount + event.getPartialTick();
+        RasenganRenderer.renderSphere(ps, event.getMultiBufferSource(), time, 0.16f);
+        ps.popPose();
     }
 
     @SubscribeEvent

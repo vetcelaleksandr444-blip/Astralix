@@ -34,17 +34,13 @@ public class SageEyeLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
         Matrix4f m = poseStack.last().pose();
 
         VertexConsumer vc = buffer.getBuffer(RenderType.eyes(WHITE));
-        float z = -0.251f;
+        float z = -0.254f;
 
-        quad(vc, m, -0.24f, -0.14f, z, -0.12f, -0.14f, z, -0.12f, -0.22f, z, -0.24f, -0.22f, z, 220, 50, 20, 220);
-        quad(vc, m,  0.12f, -0.14f, z,  0.24f, -0.14f, z,  0.24f, -0.22f, z,  0.12f, -0.22f, z, 220, 50, 20, 220);
+        quad(vc, m, -0.22f, -0.25f, z, -0.10f, -0.25f, z, -0.10f, -0.17f, z, -0.22f, -0.17f, z, 220, 50, 20, 220);
+        quad(vc, m,  0.10f, -0.25f, z,  0.22f, -0.25f, z,  0.22f, -0.17f, z,  0.10f, -0.17f, z, 220, 50, 20, 220);
 
-        quad(vc, m, -0.19f, -0.16f, z - 0.002f, -0.14f, -0.16f, z - 0.002f, -0.14f, -0.20f, z - 0.002f, -0.19f, -0.20f, z - 0.002f, 255, 195, 25, 255);
-        quad(vc, m,  0.14f, -0.16f, z - 0.002f,  0.19f, -0.16f, z - 0.002f,  0.19f, -0.20f, z - 0.002f,  0.14f, -0.20f, z - 0.002f, 255, 195, 25, 255);
-
-        float pulse = 0.34f + (float) Math.sin(ageInTicks * 0.18f) * 0.04f;
-        VertexConsumer aura = buffer.getBuffer(RenderType.entityTranslucentEmissive(WHITE));
-        quad(aura, m, -pulse, pulse, -pulse, pulse, pulse, -pulse, pulse, pulse, pulse, -pulse, pulse, pulse, 255, 190, 40, 85);
+        quad(vc, m, -0.18f, -0.235f, z - 0.002f, -0.14f, -0.235f, z - 0.002f, -0.14f, -0.185f, z - 0.002f, -0.18f, -0.185f, z - 0.002f, 255, 195, 25, 255);
+        quad(vc, m,  0.14f, -0.235f, z - 0.002f,  0.18f, -0.235f, z - 0.002f,  0.18f, -0.185f, z - 0.002f,  0.14f, -0.185f, z - 0.002f, 255, 195, 25, 255);
 
         poseStack.popPose();
     }

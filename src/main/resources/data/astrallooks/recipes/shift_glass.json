@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " G ",
-    "SGS",
-    " G "
-  ],
+  "pattern": [ " G ", "SGS", " G " ],
   "key": {
     "G": { "item": "minecraft:glass" },
     "S": { "item": "minecraft:sand" }
   },
-  "result": {
-    "item": "astrallooks:shift_glass"
-  }
+  "result": { "item": "astrallooks:shift_glass" }
 }

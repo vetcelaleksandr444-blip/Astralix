@@ -1,7 +1,14 @@
 {
   "item.astrallooks.eclipse_tether": "Грави-Цепь Эклипса",
   "item.astrallooks.shift_glass": "Песочный маятник Сдвига",
+  "item.astrallooks.shinobi_headband": "Повязка шиноби",
+  "item.astrallooks.tailed_gem_4": "Гем 4 хвостов",
+  "item.astrallooks.tailed_gem_9": "Гем 9 хвостов",
   "itemGroup.astrallooks": "AstralLooks",
   "key.astrallooks.ability_z": "Ульта оружия (Z)",
+  "key.astrallooks.ability_x": "Покров хвостов (X)",
+  "key.astrallooks.ability_c": "Теневой клон (C)",
+  "key.astrallooks.ability_f": "Расенган (F)",
+  "key.astrallooks.ability_r": "Глаз Отшельника (R)",
   "key.categories.astrallooks": "AstralLooks"
 }

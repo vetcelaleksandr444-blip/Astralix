@@ -1,7 +1,14 @@
 {
   "item.astrallooks.eclipse_tether": "Eclipse Tether",
   "item.astrallooks.shift_glass": "Shift Glass",
+  "item.astrallooks.shinobi_headband": "Shinobi Headband",
+  "item.astrallooks.tailed_gem_4": "4-Tail Chakra Gem",
+  "item.astrallooks.tailed_gem_9": "9-Tail Chakra Gem",
   "itemGroup.astrallooks": "AstralLooks",
   "key.astrallooks.ability_z": "Weapon Ultimate (Z)",
+  "key.astrallooks.ability_x": "Tailed Beast Cloak (X)",
+  "key.astrallooks.ability_c": "Shadow Clone (C)",
+  "key.astrallooks.ability_f": "Rasengan (F)",
+  "key.astrallooks.ability_r": "Sage Eye (R)",
   "key.categories.astrallooks": "AstralLooks"
 }

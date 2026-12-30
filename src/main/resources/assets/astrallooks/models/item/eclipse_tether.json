@@ -1,6 +1,4 @@
 {
   "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "astrallooks:item/eclipse_tether"
-  }
+  "textures": { "layer0": "astrallooks:item/eclipse_tether" }
 }

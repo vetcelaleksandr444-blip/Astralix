@@ -28,35 +28,6 @@ public class ModSounds {
         play(p, SoundEvents.ENDERMAN_TELEPORT, 0.8f, 1.25f);
     }
 
-    public static void rasenganCastTick(Player p, int tick, int maxTicks) {
-        float pitch = 1.0f + (tick / (float) Math.max(1, maxTicks));
-        if (tick % 6 == 0) {
-            play(p, SoundEvents.TRIDENT_RIPTIDE_3, 0.45f, Math.min(2.0f, pitch));
-            play(p, SoundEvents.BEACON_AMBIENT, 0.55f, Math.min(2.0f, pitch));
-        }
-    }
-
-    public static void rasenganDash(Player p) {
-        play(p, SoundEvents.ELYTRA_FLYING, 1.0f, 1.35f);
-        play(p, SoundEvents.PHANTOM_FLAP, 0.9f, 1.2f);
-    }
-
-    public static void rasenganHitBase(Player p) {
-        play(p, SoundEvents.GENERIC_EXPLODE, 1.0f, 1.2f);
-    }
-
-    public static void rasenganHitFourth(Player p) {
-        play(p, SoundEvents.LIGHTNING_BOLT_THUNDER, 1.2f, 1.0f);
-        play(p, SoundEvents.BEACON_POWER_SELECT, 1.0f, 1.5f);
-    }
-
-    public static void rasenganHitNinth(Player p) {
-        play(p, SoundEvents.LIGHTNING_BOLT_IMPACT, 1.2f, 0.8f);
-        play(p, SoundEvents.LIGHTNING_BOLT_THUNDER, 1.2f, 0.7f);
-        play(p, SoundEvents.FIRE_AMBIENT, 1.1f, 0.9f);
-        play(p, SoundEvents.WARDEN_SONIC_BOOM, 1.0f, 0.85f);
-    }
-
     public static void sageEyeToggle(Player p) {
         play(p, SoundEvents.CONDUIT_ACTIVATE, 1.0f, 1.2f);
         play(p, SoundEvents.AMETHYST_BLOCK_CHIME, 1.0f, 1.05f);

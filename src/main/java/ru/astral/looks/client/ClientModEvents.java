@@ -13,12 +13,14 @@ import ru.astral.looks.client.render.TailsLayer;
 public class ClientModEvents {
     @SubscribeEvent
     public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
-        for (String skin : event.getSkins()) {
-            PlayerRenderer renderer = event.getSkin(skin);
-            if (renderer != null) {
-                renderer.addLayer(new TailsLayer(renderer));
-                renderer.addLayer(new SageEyeLayer(renderer));
-            }
+        attachToSkin(event.getSkin("default"));
+        attachToSkin(event.getSkin("slim"));
+    }
+
+    private static void attachToSkin(PlayerRenderer renderer) {
+        if (renderer != null) {
+            renderer.addLayer(new TailsLayer(renderer));
+            renderer.addLayer(new SageEyeLayer(renderer));
         }
     }
 }

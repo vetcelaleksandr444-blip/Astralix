@@ -50,8 +50,8 @@ public class RasenganRenderer {
 
         if (st.visualEffectType == 4) {
             float radius = 0.8f + progress * 2.4f;
-            drawCylinderY(buffer.getBuffer(RenderType.eyes(WHITE)), poseStack.last().pose(), radius * 0.45f, 28f, 255, 230, 120, 255);
-            drawCylinderY(buffer.getBuffer(RenderType.entityTranslucentEmissive(WHITE)), poseStack.last().pose(), radius, 28f, 0, 200, 255, alpha);
+            drawBox(buffer.getBuffer(RenderType.eyes(WHITE)), poseStack.last().pose(), -radius * 0.45f, radius * 0.45f, 255, 230, 120, 255);
+            drawBox(buffer.getBuffer(RenderType.entityTranslucentEmissive(WHITE)), poseStack.last().pose(), -radius, radius, 0, 200, 255, alpha);
             drawRing(buffer.getBuffer(RenderType.lightning()), poseStack.last().pose(), radius * 2.2f, 120, 240, 255, alpha);
         } else if (st.visualEffectType == 9) {
             VertexConsumer disc = buffer.getBuffer(RenderType.lightning());
@@ -60,8 +60,8 @@ public class RasenganRenderer {
             drawRing(disc, poseStack.last().pose(), 2.5f + progress * 1.5f, 170, 90, 255, 230);
             poseStack.popPose();
 
-            drawBeamZ(buffer.getBuffer(RenderType.eyes(WHITE)), poseStack.last().pose(), 0.7f, 30f, 35, 10, 55, 255);
-            drawBeamZ(buffer.getBuffer(RenderType.entityTranslucentEmissive(WHITE)), poseStack.last().pose(), 2.5f, 30f, 120, 50, 255, alpha);
+            drawBox(buffer.getBuffer(RenderType.eyes(WHITE)), poseStack.last().pose(), -0.7f, 0.7f, 35, 10, 55, 255);
+            drawBox(buffer.getBuffer(RenderType.entityTranslucentEmissive(WHITE)), poseStack.last().pose(), -2.5f, 2.5f, 120, 50, 255, alpha);
             drawZigZagLightning(buffer.getBuffer(RenderType.lightning()), poseStack.last().pose(), 30f, ageInTicks);
         }
 
@@ -83,18 +83,6 @@ public class RasenganRenderer {
             vc.vertex(m, (float) (Math.cos(a0) * radius), (float) (Math.sin(a0) * radius), 0).color(r, g, b, a).endVertex();
             vc.vertex(m, (float) (Math.cos(a1) * radius), (float) (Math.sin(a1) * radius), 0).color(r, g, b, a).endVertex();
         }
-    }
-
-    private static void drawCylinderY(VertexConsumer vc, Matrix4f m, float radius, float height, int r, int g, int b, int a) {
-        drawBox(vc, m, -radius, radius, r, g, b, a);
-        vc.vertex(m, 0, 0, 0).color(r, g, b, a).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
-        vc.vertex(m, 0, height, 0).color(r, g, b, a).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
-    }
-
-    private static void drawBeamZ(VertexConsumer vc, Matrix4f m, float radius, float length, int r, int g, int b, int a) {
-        drawBox(vc, m, -radius, radius, r, g, b, a);
-        vc.vertex(m, 0, 0, 0).color(r, g, b, a).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 0, 1).endVertex();
-        vc.vertex(m, 0, 0, length).color(r, g, b, a).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 0, 1).endVertex();
     }
 
     private static void drawZigZagLightning(VertexConsumer vc, Matrix4f m, float length, float age) {

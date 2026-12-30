@@ -35,8 +35,9 @@ public class ClientEvents {
         if (st.rasenganPhase > 0) {
             PoseStack ps = event.getPoseStack();
             ps.pushPose();
-            ps.translate(0.0, 1.25, -0.85);
-            RasenganRenderer.renderSphere(ps, event.getMultiBufferSource(), time, 0.32f);
+            model.rightArm.translateAndRotate(ps);
+            ps.translate(0.0f, -0.55f, -0.15f);
+            RasenganRenderer.renderSphere(ps, event.getMultiBufferSource(), time, 0.24f);
             ps.popPose();
         }
     }

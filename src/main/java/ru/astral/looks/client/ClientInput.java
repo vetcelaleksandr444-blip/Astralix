@@ -43,21 +43,17 @@ public class ClientInput {
         if (mc.player == null || mc.screen != null) return;
 
         PlayerChakraData.State st = PlayerChakraData.get(mc.player.getUUID());
-        if (st.rasenganPhase == 1) {
+        if (st.rasenganPhase == 1 && st.rasenganTicks > 0) {
             st.rasenganTicks--;
-            if (st.rasenganTicks <= 0) {
+            if (st.rasenganTicks == 0) {
                 st.rasenganPhase = 2;
                 st.rasenganTicks = 60;
             }
-        } else if (st.rasenganPhase == 2) {
+        } else if (st.rasenganPhase == 2 && st.rasenganTicks > 0) {
             st.rasenganTicks--;
-            if (st.rasenganTicks <= 0) {
-                st.rasenganPhase = 0;
-            }
+            if (st.rasenganTicks == 0) st.rasenganPhase = 0;
         }
-        if (st.visualEffectTicks > 0) {
-            st.visualEffectTicks--;
-        }
+        if (st.visualEffectTicks > 0) st.visualEffectTicks--;
 
         while (ABILITY_Z.consumeClick()) {
             var held = mc.player.getMainHandItem().getItem();
@@ -66,22 +62,9 @@ public class ClientInput {
                 Net.sendToServer(new UseAbilityPacket(1));
             }
         }
-        while (ABILITY_X.consumeClick()) {
-            st.cloakActive = !st.cloakActive;
-            if (st.tails == 0) st.tails = 1;
-            Net.sendToServer(new UseAbilityPacket(2));
-        }
-        while (ABILITY_C.consumeClick()) {
-            Net.sendToServer(new UseAbilityPacket(3));
-        }
-        while (ABILITY_F.consumeClick()) {
-            st.rasenganPhase = 1;
-            st.rasenganTicks = 30;
-            Net.sendToServer(new UseAbilityPacket(4));
-        }
-        while (ABILITY_R.consumeClick()) {
-            st.sageEyeActive = !st.sageEyeActive;
-            Net.sendToServer(new UseAbilityPacket(5));
-        }
+        while (ABILITY_X.consumeClick()) Net.sendToServer(new UseAbilityPacket(2));
+        while (ABILITY_C.consumeClick()) Net.sendToServer(new UseAbilityPacket(3));
+        while (ABILITY_F.consumeClick()) Net.sendToServer(new UseAbilityPacket(4));
+        while (ABILITY_R.consumeClick()) Net.sendToServer(new UseAbilityPacket(5));
     }
 }

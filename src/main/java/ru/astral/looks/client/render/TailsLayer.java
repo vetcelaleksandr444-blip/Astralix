@@ -36,21 +36,22 @@ public class TailsLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Ab
 
         for (int i = 0; i < count; i++) {
             poseStack.pushPose();
+            getParentModel().body.translateAndRotate(poseStack);
             float spread = count == 1 ? 0f : (i - (count - 1) / 2.0f) * (95.0f / (count - 1));
-            poseStack.translate(0.0, 0.85, 0.18);
+            poseStack.translate(0.0f, 0.75f, 0.16f);
             poseStack.mulPose(Axis.YP.rotationDegrees(spread));
 
             int segments = 7;
             for (int s = 0; s < segments; s++) {
                 float t = s / (float) segments;
-                float sway = (float) Math.sin(ageInTicks * 0.14f + i * 0.9f + s * 0.55f) * 0.16f;
-                poseStack.translate(sway, 0.14f, 0.08f - t * 0.04f);
-                float r = 0.14f * (1.0f - t * 0.72f);
+                float sway = (float) Math.sin(ageInTicks * 0.14f + i * 0.9f + s * 0.55f) * 0.14f;
+                poseStack.translate(sway, -0.14f, 0.09f - t * 0.03f);
+                float r = 0.13f * (1.0f - t * 0.7f);
 
                 drawCube(poseStack.last().pose(), coreVc, -r, -r, -r, r, r, r,
                         255, 210, 60, 255, LightTexture.FULL_BRIGHT);
-                drawCube(poseStack.last().pose(), shellVc, -r * 1.35f, -r * 1.35f, -r * 1.35f,
-                        r * 1.35f, r * 1.35f, r * 1.35f, 255, 80, 0, 170, LightTexture.FULL_BRIGHT);
+                drawCube(poseStack.last().pose(), shellVc, -r * 1.3f, -r * 1.3f, -r * 1.3f,
+                        r * 1.3f, r * 1.3f, r * 1.3f, 255, 80, 0, 170, LightTexture.FULL_BRIGHT);
             }
             poseStack.popPose();
         }

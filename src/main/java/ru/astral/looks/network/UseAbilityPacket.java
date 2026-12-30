@@ -1,9 +1,11 @@
 package ru.astral.looks.network;
 
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkEvent;
 import ru.astral.looks.audio.ModSounds;
@@ -35,6 +37,7 @@ public class UseAbilityPacket {
 
         PlayerChakraData.State st = PlayerChakraData.get(player.getUUID());
         ItemStack held = player.getMainHandItem();
+        ServerLevel sl = (ServerLevel) player.level();
 
         switch (msg.abilityId) {
             case 1 -> {
@@ -50,23 +53,35 @@ public class UseAbilityPacket {
                 st.cloakActive = !st.cloakActive;
                 if (st.tails == 0) st.tails = 1;
                 ModSounds.cloakActivate(player);
+                sl.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 25, 0.5, 0.7, 0.5, 0.05);
+                player.displayClientMessage(Component.literal(st.cloakActive
+                        ? "§6Покров хвостов: §eВКЛ (" + st.tails + " хвостов)"
+                        : "§7Покров хвостов: ВЫКЛ"), true);
             }
             case 3 -> {
-                Zombie clone = EntityType.ZOMBIE.create(player.level());
-                if (clone != null) {
-                    clone.moveTo(player.getX() + 1.2, player.getY(), player.getZ(), player.getYRot(), 0);
-                    clone.setSilent(true);
-                    player.level().addFreshEntity(clone);
-                }
+                // Неагрессивный клон-манекен вместо враждебного зомби
+                ArmorStand clone = new ArmorStand(sl, player.getX() + 1.2, player.getY(), player.getZ());
+                clone.setCustomName(Component.literal("§bКлон " + player.getName().getString()));
+                clone.setCustomNameVisible(true);
+                clone.setShowArms(true);
+                clone.setYRot(player.getYRot());
+                sl.addFreshEntity(clone);
+                sl.sendParticles(ParticleTypes.CLOUD, clone.getX(), clone.getY() + 1.0, clone.getZ(), 20, 0.4, 0.6, 0.4, 0.05);
                 ModSounds.cloneSummon(player);
+                player.displayClientMessage(Component.literal("§bПризван Теневой Клон!"), true);
             }
             case 4 -> {
                 st.rasenganPhase = 1;
                 st.rasenganTicks = 30;
+                player.displayClientMessage(Component.literal("§bРасенган: закрутка чакры..."), true);
             }
             case 5 -> {
                 st.sageEyeActive = !st.sageEyeActive;
                 ModSounds.sageEyeToggle(player);
+                sl.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.6, player.getZ(), 16, 0.4, 0.3, 0.4, 0.02);
+                player.displayClientMessage(Component.literal(st.sageEyeActive
+                        ? "§6Глаз Отшельника: §eВКЛ"
+                        : "§7Глаз Отшельника: ВЫКЛ"), true);
             }
             default -> { }
         }

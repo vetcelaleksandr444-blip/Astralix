@@ -30,7 +30,7 @@ public class ModSounds {
 
     public static void rasenganCastTick(Player p, int tick, int maxTicks) {
         float pitch = 1.0f + (tick / (float) Math.max(1, maxTicks));
-        if (tick % 5 == 0) {
+        if (tick % 6 == 0) {
             play(p, SoundEvents.TRIDENT_RIPTIDE_3, 0.45f, Math.min(2.0f, pitch));
             play(p, SoundEvents.BEACON_AMBIENT, 0.55f, Math.min(2.0f, pitch));
         }

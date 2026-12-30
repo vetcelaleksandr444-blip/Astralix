@@ -9,10 +9,11 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
+import ru.astral.looks.AstralLooks;
 import ru.astral.looks.data.PlayerChakraData;
 
 public class RasenganRenderer {
-    private static final ResourceLocation WHITE = new ResourceLocation("minecraft", "textures/misc/white.png");
+    private static final ResourceLocation WHITE = new ResourceLocation(AstralLooks.MOD_ID, "textures/misc/white.png");
 
     public static void renderSphere(PoseStack poseStack, MultiBufferSource buffer, float ageInTicks, float scale) {
         poseStack.pushPose();

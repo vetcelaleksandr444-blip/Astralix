@@ -13,10 +13,11 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
+import ru.astral.looks.AstralLooks;
 import ru.astral.looks.data.PlayerChakraData;
 
 public class TailsLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
-    private static final ResourceLocation WHITE = new ResourceLocation("minecraft", "textures/misc/white.png");
+    private static final ResourceLocation WHITE = new ResourceLocation(AstralLooks.MOD_ID, "textures/misc/white.png");
 
     public TailsLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
         super(parent);
@@ -35,7 +36,7 @@ public class TailsLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Ab
 
         for (int i = 0; i < count; i++) {
             poseStack.pushPose();
-            float spread = (i - (count - 1) / 2.0f) * (95.0f / Math.max(1, count - 1));
+            float spread = count == 1 ? 0f : (i - (count - 1) / 2.0f) * (95.0f / (count - 1));
             poseStack.translate(0.0, 0.85, 0.18);
             poseStack.mulPose(Axis.YP.rotationDegrees(spread));
 

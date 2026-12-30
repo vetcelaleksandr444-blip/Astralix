@@ -13,7 +13,7 @@ public class PlayerChakraData {
         public int rasenganTicks = 0;
         public int visualEffectType = 0; // 0=none, 4=beam, 9=wave
         public int visualEffectTicks = 0;
-        public double fxX, fxY, fxZ, dirX, dirY, dirZ;
+        public double fxX, fxY, fxZ;
     }
 
     private static final Map<UUID, State> STATES = new WeakHashMap<>();
